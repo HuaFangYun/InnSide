@@ -1,0 +1,25 @@
+﻿@inject InnSideApiClient Api
+
+@* The commit the server was built from, shortened; the full SHA shows on hover. Nothing when unknown. *@
+@if (_commit is not null)
+{
+    <span class="app-version @Class" title="@_commit">Version @_commit[..Math.Min(7, _commit.Length)]</span>
+}
+
+@code {
+    [Parameter] public string? Class { get; set; }
+
+    private string? _commit;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _commit = (await Api.GetVersionAsync()).Commit;
+        }
+        catch (HttpRequestException)
+        {
+            // Not worth an error message: the label just stays hidden.
+        }
+    }
+}

@@ -71,6 +71,11 @@ public sealed class InnSideApiClient(HttpClient http, ApiCredentials credentials
         return user;
     }
 
+    /// <summary>Returns the commit hash the server was built from, or null if it doesn't know.</summary>
+    public async Task<VersionDto> GetVersionAsync(CancellationToken cancellationToken = default) =>
+        await http.GetFromJsonAsync<VersionDto>(ApiRoutes.Version, cancellationToken)
+        ?? throw new InvalidOperationException("The server returned no version information.");
+
     /// <summary>The demo accounts for the sign-in page, or null when demo mode is off.</summary>
     public Task<DemoAccountsDto?> GetDemoAccountsAsync(CancellationToken cancellationToken = default) =>
         GetOrDefaultAsync<DemoAccountsDto>(ApiRoutes.Auth.DemoAccounts, HttpStatusCode.NotFound, cancellationToken);

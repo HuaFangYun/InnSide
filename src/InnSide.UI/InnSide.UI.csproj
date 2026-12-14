@@ -1,3 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <!-- Shared Razor class library: every page and component, the MudBlazor theme,

@@ -30,13 +30,16 @@
             }
         </nav>
 
-        <div class="user-card">
-            <UserAvatar Name="@user.DisplayName" Department="user.Department.Kind" Size="36" />
-            <div class="who">
-                <div class="name">@user.DisplayName</div>
-                <div class="meta">@user.Department.Name@ShiftSuffix</div>
+        <div class="bottom">
+            <div class="user-card">
+                <UserAvatar Name="@user.DisplayName" Department="user.Department.Kind" Size="36" />
+                <div class="who">
+                    <div class="name">@user.DisplayName</div>
+                    <div class="meta">@user.Department.Name@ShiftSuffix</div>
+                </div>
+                <MudIconButton Icon="@Icons.Material.Outlined.Logout" aria-label="Sign out" Size="Size.Small" OnClick="Auth.SignOutAsync" />
             </div>
-            <MudIconButton Icon="@Icons.Material.Outlined.Logout" aria-label="Sign out" Size="Size.Small" OnClick="Auth.SignOutAsync" />
+            <AppVersion Class="px-2" />
         </div>
     </aside>
 }

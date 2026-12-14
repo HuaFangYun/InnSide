@@ -1,0 +1,5 @@
+.app-version {
+    font-size: 11px;
+    color: var(--innside-text-muted);
+    font-variant-numeric: tabular-nums;
+}

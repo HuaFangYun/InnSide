@@ -9,6 +9,7 @@ using InnSide.Web.Features.Properties;
 using InnSide.Web.Features.Requests;
 using InnSide.Web.Features.Rooms;
 using InnSide.Web.Features.ShiftLog;
+using InnSide.Web.Features.Version;
 using InnSide.Web.Realtime;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -132,6 +133,7 @@ app.MapRoomEndpoints();
 app.MapShiftNoteEndpoints();
 app.MapConversationEndpoints();
 app.MapDemoEndpoints();
+app.MapVersionEndpoints();
 app.MapHub<InnSideHub>(ApiRoutes.Hub);
 
 app.MapRazorComponents<App>()

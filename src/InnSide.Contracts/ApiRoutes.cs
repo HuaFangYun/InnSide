@@ -8,6 +8,7 @@ public static class ApiRoutes
     public const string ApiPrefix = "/api";
     public const string HubsPrefix = "/hubs";
     public const string Hub = HubsPrefix + "/innside";
+    public const string Version = ApiPrefix + "/version";
 
     public static class Auth
     {

@@ -87,8 +87,14 @@
     justify-content: center;
 }
 
-.user-card {
+.bottom {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-card {
     display: flex;
     align-items: center;
     gap: 10px;
