@@ -72,6 +72,13 @@ Keep this section accurate if the scaffold ends up different.
 - Build every screen to `docs/DESIGN.md` and its mockup in `docs/design/screens/`. Read both before starting a screen. Use MudBlazor components with the shared theme rather than copying the mockups' inline styles. Room statuses, request statuses and priorities always show a color, an icon and a label.
 - Enable nullable reference types. Treat warnings as errors in `src/`.
 
+## Documentation
+
+- Keep docs short and to the point: say what the reader needs to do or know, then stop.
+- Prefer lists, tables and commands over prose. No intros, recaps or filler.
+- Don't repeat what another doc, the code or `--help` already says; link to it instead.
+- Delete text that's out of date rather than adding notes around it.
+
 ## Workflow
 
 - Work through `docs/MVP-PLAN.md` one phase at a time, and tick its checklist as items land.

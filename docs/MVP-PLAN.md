@@ -11,10 +11,8 @@ A working demo for a few-minute class pitch. It should make one moment obvious: 
 
 ## Design
 
-- The UI follows [DESIGN.md](DESIGN.md): tokens, the MudBlazor theme, status colors, the app shell and screen-by-screen behavior. The reference mockups are in [design/screens/](design/screens/).
-- This plan decides scope. DESIGN.md decides how each screen looks and behaves.
+- This plan decides scope. [DESIGN.md](DESIGN.md) decides how each screen looks and behaves.
 - A screen item in a phase is done when it matches its mockup at phone width (390px) and on desktop.
-- The mockups include a few extras this plan doesn't list. DESIGN.md names them; build them only if there's time after the phase's "Done when" passes.
 
 ## Demo hotel (seed data)
 
@@ -165,3 +163,10 @@ A working demo for a few-minute class pitch. It should make one moment obvious: 
 4. Maria claims it, taps Started on room 305, then Ready. Room 305 turns green on Alex's board.
 5. Maria taps Needs maintenance on 211, and a Maintenance request is created for Dave.
 6. Alex posts "Thanks Maria!" in the Housekeeping channel, and it appears on her phone.
+
+Presenter notes:
+
+- Beforehand, sign in as `jordan` and choose **Reset demo data** in the account menu (avatar on Home). All data goes back to the seed with fresh times, and open screens reload.
+- In step 4, after claiming R-1047, "Update room 305" opens the room, and Back returns to the request so Maria can mark it done.
+- In step 5, type a note such as "Leaking faucet" before tapping **Post update + send to Maintenance**. It becomes the request's title; without one, it's just "Needs maintenance".
+- Before step 6, have Maria's phone on **Messages → Housekeeping**. Messages don't toast, and detail screens have no nav badge.

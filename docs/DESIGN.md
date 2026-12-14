@@ -312,10 +312,7 @@ The mockups include a few touches beyond the plan. Build each one only if the ph
 
 ## Demo data shown in the mockups
 
-Seed data that matches the screens makes the demo look like the mockups.
-
-- **Timing:** make seeded times relative to the current shift date. Night notes belong to last night; channel messages are from earlier today.
-- **Users:** `alex`, `maria`, `dave`, `jordan` and `sam` (Front desk, nights). `sam` writes last night's notes.
+Seeded times are relative to the current shift date: night notes belong to last night, and channel messages are from earlier today. Users are listed in the plan's [seed data](MVP-PLAN.md#demo-hotel-seed-data).
 
 **Requests.** The demo creates R-1047 (305 early check-in) and R-1048 (211 faucet) live, so seed numbers up to R-1046. Fill R-1040, R-1045 and R-1046 with requests that were completed earlier today.
 

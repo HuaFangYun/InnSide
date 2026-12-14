@@ -6,10 +6,6 @@ InnSide gives front desk, housekeeping and maintenance teams one place to send r
 
 > **Status:** early MVP, under active development.
 
-## The problem
-
-In most hotels, departments coordinate through radios, phone calls, group texts and a paper logbook at the front desk. Requests get missed, room updates arrive late, and whatever happened on the night shift gets lost by morning.
-
 ## What InnSide does
 
 - **Requests between departments.** Anyone can send a request to housekeeping, maintenance or the front desk, tied to a room or area. Each department works from a live queue: Open → In progress → Done.
@@ -62,15 +58,15 @@ The AppHost starts PostgreSQL in Docker, then the web app, and opens the Aspire 
 
 ### Demo accounts
 
-These are seeded in Development and Demo environments only.
+Seeded in Development and Demo only. The password for all of them is `Demo123!`.
 
-| Username | Department | Password |
-|---|---|---|
-| `alex` | Front desk | `Demo123!` |
-| `maria` | Housekeeping | `Demo123!` |
-| `dave` | Maintenance | `Demo123!` |
-| `jordan` | General manager | `Demo123!` |
-| `sam` | Front desk, nights | `Demo123!` |
+| Username | Department |
+|---|---|
+| `alex` | Front desk |
+| `maria` | Housekeeping |
+| `dave` | Maintenance |
+| `jordan` | General manager |
+| `sam` | Front desk, nights |
 
 With `Demo:Enabled` set to `true`, the login page shows a one-tap login button for each account.
 
@@ -102,25 +98,12 @@ dotnet test tests/InnSide.Tests
 
 The tests start their own throwaway PostgreSQL container, so Docker must be running.
 
-## Try the demo
+## Docs
 
-Open the web app on a laptop as `alex` and on a phone as `maria`. Send an urgent request from the front desk to housekeeping, and watch it appear on the phone. Then mark room 305 Ready from the phone, and watch it turn green on the laptop's room board.
-
-## Roadmap
-
-- Multiple properties per hotel group, plus admin screens
-- Subscription plans priced by number of staff
-- Two-factor authentication and shared-device PIN switching
-- Push notifications, with quiet hours when staff are off shift
-- Integrations with property management systems
-- Photo attachments
-- Spanish and other languages
-- Reports and analytics
-- iOS app
-
-## Development notes
-
-`docs/MVP-PLAN.md` holds the phased build plan and the demo script. `docs/DEPLOY.md` covers deploying to Azure (Bicep and GitHub Actions). `CLAUDE.md` describes the coding conventions.
+- [docs/MVP-PLAN.md](docs/MVP-PLAN.md): scope, build phases, roadmap and the demo script
+- [docs/DESIGN.md](docs/DESIGN.md): UI design
+- [docs/DEPLOY.md](docs/DEPLOY.md): deploying to Azure
+- [CLAUDE.md](CLAUDE.md): coding conventions
 
 ## License
 
