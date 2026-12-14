@@ -92,6 +92,7 @@ Push to `main`, or run **Actions → Deploy → Run workflow** on `main`. Once C
 ## After that
 
 - **Every push to `main`** that touches code deploys the app after the tests pass. Pushes that only touch docs or Markdown skip CI, and so skip the deploy.
+- **Which commit is live:** the sign-in page and the desktop side nav show its short SHA (or version string if no sha exists); `/api/version` returns the full one. The Deploy run fails if the site doesn't report the commit it deployed within 3 minutes.
 - **Changes under `infra/`** redeploy the infrastructure when they reach `main`. Pull requests that touch `infra/` only validate the template.
 - **Before the pitch:** see the demo script in [MVP-PLAN.md](MVP-PLAN.md#demo-script-about-2-minutes).
 - **The Android app:** build it against the site:

@@ -16,7 +16,9 @@ public static class VersionEndpoints
     private static Task<VersionDto> GetVersionAsync(CancellationToken cancellationToken)
     {
         var versionInfo = typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>();
-        var hash = versionInfo?.InformationalVersion?.Split('+').LastOrDefault();
-        return Task.FromResult(new VersionDto(hash));
+        var versionNumberOrHash = versionInfo?.InformationalVersion?.Contains('+') == true 
+            ? versionInfo?.InformationalVersion?.Split('+').LastOrDefault() 
+            : versionInfo?.InformationalVersion;
+        return Task.FromResult(new VersionDto(versionNumberOrHash));
     }
 }

@@ -77,6 +77,21 @@ jobs:
           app-name: ${{ steps.app.outputs.name }}
           package: publish
 
-      # The app applies migrations and seeds on startup, so the first request can take a while.
-      - name: Check the site is up
-        run: curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "${{ steps.app.outputs.url }}api/auth/demo-accounts" > /dev/null
+      # Wait until the site runs the commit just deployed. The app applies migrations and seeds on
+      # startup, and the old version can answer until the restart, so this can take a while.
+      - name: Check the new version is live
+        env:
+          URL: ${{ steps.app.outputs.url }}api/version
+          EXPECTED: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          commit=""
+          for _ in $(seq 18); do
+            commit=$(curl --fail --silent --show-error "$URL" | jq -r .commit) || commit=""
+            if [ "$commit" = "$EXPECTED" ]; then
+              echo "Live: $commit"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Expected commit $EXPECTED, but the site reports '$commit'."
+          exit 1
